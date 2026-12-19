@@ -2,6 +2,8 @@ extends Node2D
 
 @export var pan_duration: float = 1.0
 @export var text_speed: float = 0.03
+@export var fade_duration: float = 0.7
+@export_file("*.tscn") var city_scene_path: String = "res://scene/city_scene.tscn"
 
 @onready var camera: Camera2D = $Camera2D
 @onready var wedding_marker: Marker2D = $WeddingMarker
@@ -15,13 +17,14 @@ var lines: Array[Dictionary] = [
 
 var line_index: int = 0
 var is_typing: bool = false
-var intro_finished: bool = false
+var is_transitioning: bool = false
 var start_cam_pos: Vector2
 var original_limit_enabled: bool = true
 
 var intro_ui: CanvasLayer
 var speaker_label: Label
 var dialogue_text: RichTextLabel
+var fade_rect: ColorRect
 var text_tween: Tween
 var cam_tween: Tween
 
@@ -29,12 +32,14 @@ func _ready() -> void:
 	start_cam_pos = camera.global_position
 	original_limit_enabled = camera.limit_enabled
 	camera.limit_enabled = false
-	
+
 	_build_dialogue_ui()
+	_build_fade_overlay()
 	_show_line(0)
 
 func _build_dialogue_ui() -> void:
 	intro_ui = CanvasLayer.new()
+	intro_ui.layer = 10
 	add_child(intro_ui)
 
 	var panel := PanelContainer.new()
@@ -74,10 +79,22 @@ func _build_dialogue_ui() -> void:
 	hint.add_theme_font_size_override("font_size", 12)
 	vbox.add_child(hint)
 
+func _build_fade_overlay() -> void:
+	var fade_layer := CanvasLayer.new()
+	fade_layer.layer = 100
+	add_child(fade_layer)
+
+	fade_rect = ColorRect.new()
+	fade_rect.color = Color(0, 0, 0, 0)
+	fade_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fade_layer.add_child(fade_rect)
+
 func _unhandled_input(event: InputEvent) -> void:
-	if intro_finished:
+	if is_transitioning:
 		return
 	if event.is_action_pressed("ui_accept") or (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
+		get_viewport().set_input_as_handled()
 		_advance()
 
 func _advance() -> void:
@@ -92,7 +109,7 @@ func _advance() -> void:
 	if line_index < lines.size():
 		_show_line(line_index)
 	else:
-		_end_intro()
+		_fade_to_city()
 
 func _show_line(idx: int) -> void:
 	var entry: Dictionary = lines[idx]
@@ -118,8 +135,19 @@ func _show_line(idx: int) -> void:
 		is_typing = false
 	)
 
-func _end_intro() -> void:
-	intro_finished = true
-	intro_ui.queue_free()
-	camera.global_position = start_cam_pos
-	camera.limit_enabled = original_limit_enabled
+func _fade_to_city() -> void:
+	is_transitioning = true
+	if cam_tween:
+		cam_tween.kill()
+	if text_tween:
+		text_tween.kill()
+
+	var fade_tween := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	fade_tween.tween_property(fade_rect, "color:a", 1.0, fade_duration)
+	fade_tween.finished.connect(func() -> void:
+		if intro_ui:
+			intro_ui.queue_free()
+		camera.global_position = start_cam_pos
+		camera.limit_enabled = original_limit_enabled
+		get_tree().change_scene_to_file(city_scene_path)
+	)

@@ -232,9 +232,11 @@ size = Vector2(20, 40)
 script = ExtResource("1_ct4mp")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=942501073]
+scale = Vector2(1.2, 1.2)
 sprite_frames = SubResource("SpriteFrames_4wnd8")
-animation = &"right idle"
+animation = &"down idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=506312813]
 position = Vector2(0.5, 0)
+scale = Vector2(1.2, 1.2)
 shape = SubResource("RectangleShape2D_dldal")

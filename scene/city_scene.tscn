@@ -100,20 +100,20 @@ shape = SubResource("RectangleShape2D_3cfvr")
 position = Vector2(125, -224.5)
 shape = SubResource("RectangleShape2D_3cfvr")
 
-[node name="store top limt" type="StaticBody2D" parent="." unique_id=1175046509]
+[node name="store top limt" type="StaticBody2D" parent="static bodys" unique_id=1175046509]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="store top limt" unique_id=1580221181]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="static bodys/store top limt" unique_id=1580221181]
 position = Vector2(26, -247)
 shape = SubResource("RectangleShape2D_lxoxb")
 
-[node name="bb" type="StaticBody2D" parent="." unique_id=105242483]
+[node name="bb" type="StaticBody2D" parent="static bodys" unique_id=105242483]
 position = Vector2(-127, -197)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="bb" unique_id=1954670184]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="static bodys/bb" unique_id=1954670184]
 shape = SubResource("SegmentShape2D_ijeb4")
 
-[node name="bb2" type="StaticBody2D" parent="." unique_id=1036630854]
+[node name="bb2" type="StaticBody2D" parent="static bodys" unique_id=1036630854]
 position = Vector2(147, -197)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="bb2" unique_id=1014228826]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="static bodys/bb2" unique_id=1014228826]
 shape = SubResource("SegmentShape2D_ijeb4")
