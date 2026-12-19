@@ -7,7 +7,7 @@ signal closed
 @onready var ice_pop_btn: TextureButton = get_node_or_null("TextureRect/IcePopButton")
 @onready var eggs_btn: TextureButton = get_node_or_null("TextureRect/EggsButton")
 @onready var sm_bottle_btn: TextureButton = get_node_or_null("TextureRect/SMBottleButton")
-@onready var status_label: Label = get_node_or_null("StatusLabel")
+@onready var names_group: Node = get_node_or_null("names")
 
 var _current_buyer: Node = null
 var _items_by_id: Dictionary = {}
@@ -15,7 +15,6 @@ var _buttons_by_id: Dictionary = {}
 var _flash_tweens: Dictionary = {}
 
 func _ready() -> void:
-	visible = false
 	_buttons_by_id = {
 		"milk": milk_btn,
 		"ice_pop": ice_pop_btn,
@@ -28,6 +27,8 @@ func _ready() -> void:
 			btn.modulate = Color(1.0, 1.0, 1.0, 1.0)
 			btn.pressed.connect(func() -> void: _buy(id))
 
+	_set_shop_visible(false)
+
 func open_shop(items: Array[Dictionary], buyer: Node = null) -> void:
 	_current_buyer = buyer
 	_items_by_id.clear()
@@ -39,18 +40,36 @@ func open_shop(items: Array[Dictionary], buyer: Node = null) -> void:
 		if btn:
 			btn.modulate = Color(1.0, 1.0, 1.0, 1.0)
 
-	_refresh_status("Click an item to buy")
-	visible = true
+	_set_shop_visible(true)
 
 func close_shop() -> void:
-	if not visible:
+	if not _is_shop_visible():
 		return
-	visible = false
+	_set_shop_visible(false)
 	_current_buyer = null
 	closed.emit()
 
+func _is_shop_visible() -> bool:
+	return visible
+
+func _set_shop_visible(is_shown: bool) -> void:
+	visible = is_shown
+	for child in get_children():
+		var item := child as CanvasItem
+		if item:
+			item.visible = is_shown
+	if names_group:
+		var names_item := names_group as CanvasItem
+		if names_item:
+			names_item.visible = is_shown
+		else:
+			for child in names_group.get_children():
+				var child_item := child as CanvasItem
+				if child_item:
+					child_item.visible = is_shown
+
 func _unhandled_input(event: InputEvent) -> void:
-	if not visible:
+	if not _is_shop_visible():
 		return
 	if event.is_action_pressed("ui_cancel") or (event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE):
 		get_viewport().set_input_as_handled()
@@ -79,20 +98,10 @@ func _buy(item_id: String) -> void:
 
 	if _current_buyer and "money" in _current_buyer:
 		if _current_buyer.money < price:
-			_refresh_status("Not enough money for %s ($%d)!" % [item["name"], price])
 			return
 		_current_buyer.money -= price
 
 	if _current_buyer and "has_grocery" in _current_buyer:
 		_current_buyer.has_grocery = true
 
-	_refresh_status("Bought %s! (-$%d)" % [item["name"], price])
 	item_purchased.emit(item)
-
-func _refresh_status(msg: String) -> void:
-	if not status_label:
-		return
-	if _current_buyer and "money" in _current_buyer:
-		status_label.text = "%s  |  Money: $%d" % [msg, _current_buyer.money]
-	else:
-		status_label.text = msg

@@ -93,3 +93,68 @@ texture_normal = SubResource("AtlasTexture_udj8g")
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="names" type="Node" parent="." unique_id=1927600960]
+
+[node name="ColorRect2" type="ColorRect" parent="names" unique_id=280418390]
+visible = false
+offset_left = 389.0
+offset_top = 307.0
+offset_right = 511.0
+offset_bottom = 332.0
+color = Color(0.1584723, 0.15847233, 0.1584723, 1)
+
+[node name="Label" type="Label" parent="names/ColorRect2" unique_id=470884849]
+layout_mode = 0
+offset_left = 27.0
+offset_right = 97.0
+offset_bottom = 23.0
+text = "MILK : $5"
+
+[node name="ColorRect3" type="ColorRect" parent="names" unique_id=1027683587]
+visible = false
+offset_left = 389.0
+offset_top = 537.0
+offset_right = 511.0
+offset_bottom = 562.0
+color = Color(0.1584723, 0.15847233, 0.1584723, 1)
+
+[node name="Label" type="Label" parent="names/ColorRect3" unique_id=1942693089]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 1.0
+offset_right = 92.0
+offset_bottom = 24.0
+text = "EGG : $5"
+
+[node name="ColorRect4" type="ColorRect" parent="names" unique_id=144883667]
+visible = false
+offset_left = 636.0
+offset_top = 537.0
+offset_right = 758.0
+offset_bottom = 562.0
+color = Color(0.1584723, 0.15847233, 0.1584723, 1)
+
+[node name="Label" type="Label" parent="names/ColorRect4" unique_id=517610131]
+layout_mode = 0
+offset_left = 12.0
+offset_right = 112.0
+offset_bottom = 23.0
+scale = Vector2(1.000005, 1)
+text = "SM DRINK : $"
+
+[node name="ColorRect5" type="ColorRect" parent="names" unique_id=486194783]
+visible = false
+offset_left = 635.0
+offset_top = 304.0
+offset_right = 757.0
+offset_bottom = 329.0
+scale = Vector2(0.92, 1)
+color = Color(0.1584723, 0.15847233, 0.1584723, 1)
+
+[node name="Label" type="Label" parent="names/ColorRect5" unique_id=1478308403]
+layout_mode = 0
+offset_left = 11.956522
+offset_right = 103.95652
+offset_bottom = 23.0
+text = "ICE POP : $5"

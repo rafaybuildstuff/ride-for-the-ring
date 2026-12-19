@@ -57,29 +57,46 @@ func _physics_process(_delta: float) -> void:
 	update_animations(input_dir)
 
 func update_animations(input_dir: Vector2) -> void:
-	var suffix := " grocery" if has_grocery else ""
-
 	if input_dir != Vector2.ZERO:
 		if abs(input_dir.x) > abs(input_dir.y):
 			if input_dir.x > 0:
 				last_direction = "right"
-				_play_anim("walking right" + suffix, "walking right")
+				if has_grocery:
+					_play_anim("walking right with grocery", "walking right")
+				else:
+					_play_anim("walking right")
 			else:
 				last_direction = "left"
-				_play_anim("walking left" + suffix, "walking left")
+				if has_grocery:
+					_play_anim("walking left with grocery", "walking left")
+				else:
+					_play_anim("walking left")
 		else:
 			if input_dir.y > 0:
 				last_direction = "down"
-				_play_anim("walking down" + suffix, "walking down")
+				if has_grocery:
+					_play_anim("walking down with grocery", "walking down")
+				else:
+					_play_anim("walking down")
 			else:
 				last_direction = "up"
-				# Use normal "walking up" when carrying groceries if no up-grocery anim exists
-				if has_grocery:
-					_play_anim("walking up grocery", "walking up")
-				else:
-					_play_anim("walking up")
+				_play_anim("walking up")
 	else:
-		if has_grocery and last_direction == "up":
-			_play_anim("up idle grocery", "up idle")
-		else:
-			_play_anim(last_direction + " idle" + suffix, last_direction + " idle")
+		match last_direction:
+			"right":
+				if has_grocery:
+					_play_anim("right idle grocery", "right idle")
+				else:
+					_play_anim("right idle")
+			"left":
+				if has_grocery:
+					_play_anim("left idle grocery", "left idle")
+				else:
+					_play_anim("left idle")
+			"up":
+				_play_anim("up idle")
+			_:
+				if has_grocery:
+					_play_anim("down idle grocery", "down idle")
+				else:
+					_play_anim("down idle")

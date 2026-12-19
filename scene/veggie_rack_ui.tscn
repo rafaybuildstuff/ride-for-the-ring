@@ -1,0 +1,176 @@
+[gd_scene format=3 uid="uid://df8kfc0dha2cx"]
+
+[ext_resource type="Script" uid="uid://crdxcgwfrn10m" path="res://scene/veggie_rack_ui.gd" id="1_c4lxw"]
+[ext_resource type="Texture2D" uid="uid://c5j0far05ockv" path="res://assets/shelfs inside.png" id="1_oojij"]
+[ext_resource type="Texture2D" uid="uid://bmvqq0kr6jkk" path="res://assets/vegitables.png" id="2_uwuof"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_mel2l"]
+font_size = 45
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mel2l"]
+atlas = ExtResource("1_oojij")
+region = Rect2(0, 0, 40.00119, 40.04335)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3cfvr"]
+atlas = ExtResource("2_uwuof")
+region = Rect2(3.6317444, 8.749495, 30.110962, 30.959162)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lxoxb"]
+atlas = ExtResource("2_uwuof")
+region = Rect2(37.66793, 0, 42.33207, 38.939674)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_udj8g"]
+atlas = ExtResource("2_uwuof")
+region = Rect2(38.516136, 38.939674, 38.592926, 41.060326)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ijeb4"]
+atlas = ExtResource("2_uwuof")
+region = Rect2(0, 43.180656, 38.516136, 36.819344)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3cfvr"]
+font_size = 14
+
+[sub_resource type="LabelSettings" id="LabelSettings_lxoxb"]
+font_size = 13
+
+[sub_resource type="LabelSettings" id="LabelSettings_udj8g"]
+font_size = 13
+
+[sub_resource type="LabelSettings" id="LabelSettings_ijeb4"]
+font_size = 14
+
+[node name="veggie_rack_ui" type="CanvasLayer" unique_id=736466375]
+script = ExtResource("1_c4lxw")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1456583005]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.34509805)
+
+[node name="Label" type="Label" parent="." unique_id=949942322]
+offset_left = 421.0
+offset_top = 53.0
+offset_right = 656.0
+offset_bottom = 116.0
+text = "ESC To Exit"
+label_settings = SubResource("LabelSettings_mel2l")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=247458441]
+offset_left = 323.0
+offset_top = 139.0
+offset_right = 766.0
+offset_bottom = 582.0
+texture = SubResource("AtlasTexture_mel2l")
+
+[node name="Veggie1Button" type="TextureButton" parent="TextureRect" unique_id=1133345139]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 10.000001
+offset_right = 82.0
+offset_bottom = 50.0
+scale = Vector2(5, 5)
+texture_normal = SubResource("AtlasTexture_3cfvr")
+
+[node name="Veggie2Button" type="TextureButton" parent="TextureRect" unique_id=1067408794]
+layout_mode = 0
+offset_left = 265.0
+offset_top = 23.0
+offset_right = 307.0
+offset_bottom = 63.0
+scale = Vector2(3, 3)
+texture_normal = SubResource("AtlasTexture_lxoxb")
+
+[node name="Veggie3Button" type="TextureButton" parent="TextureRect" unique_id=2086698094]
+layout_mode = 0
+offset_left = -19.999992
+offset_top = 295.0
+offset_right = 20.000008
+offset_bottom = 336.0
+rotation = -0.7923795
+scale = Vector2(4, 4)
+texture_normal = SubResource("AtlasTexture_udj8g")
+
+[node name="Veggie4Button" type="TextureButton" parent="TextureRect" unique_id=1603110490]
+layout_mode = 0
+offset_left = 251.0
+offset_top = 216.0
+offset_right = 291.0
+offset_bottom = 256.0
+scale = Vector2(4.5, 4.5)
+texture_normal = SubResource("AtlasTexture_ijeb4")
+
+[node name="StatusLabel" type="Label" parent="." unique_id=120895609]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="NAMES" type="Node" parent="." unique_id=1794148275]
+
+[node name="ColorRect2" type="ColorRect" parent="NAMES" unique_id=1071694218]
+visible = false
+offset_left = 381.0
+offset_top = 306.0
+offset_right = 497.0
+offset_bottom = 326.0
+color = Color(0.14453214, 0.119646214, 0.05978235, 1)
+
+[node name="Label" type="Label" parent="NAMES/ColorRect2" unique_id=1119576058]
+layout_mode = 0
+offset_left = 14.0
+offset_top = -1.0
+offset_right = 114.0
+offset_bottom = 22.0
+text = "TOMATO : $5"
+label_settings = SubResource("LabelSettings_3cfvr")
+
+[node name="ColorRect3" type="ColorRect" parent="NAMES" unique_id=599826939]
+visible = false
+offset_left = 381.0
+offset_top = 541.0
+offset_right = 497.0
+offset_bottom = 559.0
+color = Color(0.14453214, 0.119646214, 0.05978235, 1)
+
+[node name="Label" type="Label" parent="NAMES/ColorRect3" unique_id=918160722]
+layout_mode = 0
+offset_left = 9.0
+offset_right = 107.0
+offset_bottom = 23.0
+text = "CUCUMBER : $5"
+label_settings = SubResource("LabelSettings_lxoxb")
+
+[node name="ColorRect4" type="ColorRect" parent="NAMES" unique_id=2027062110]
+visible = false
+offset_left = 598.0
+offset_top = 541.0
+offset_right = 714.0
+offset_bottom = 559.0
+color = Color(0.14453214, 0.119646214, 0.05978235, 1)
+
+[node name="Label" type="Label" parent="NAMES/ColorRect4" unique_id=968327891]
+layout_mode = 0
+offset_left = 19.0
+offset_top = -1.0
+offset_right = 96.0
+offset_bottom = 22.0
+text = "POTATO : $5"
+label_settings = SubResource("LabelSettings_udj8g")
+
+[node name="ColorRect5" type="ColorRect" parent="NAMES" unique_id=356139701]
+visible = false
+offset_left = 598.0
+offset_top = 304.0
+offset_right = 714.0
+offset_bottom = 322.0
+color = Color(0.14453214, 0.119646214, 0.05978235, 1)
+
+[node name="Label" type="Label" parent="NAMES/ColorRect5" unique_id=544175920]
+layout_mode = 0
+offset_left = 17.0
+offset_top = -2.0
+offset_right = 100.0
+offset_bottom = 21.0
+text = "CARROT : $5"
+label_settings = SubResource("LabelSettings_ijeb4")

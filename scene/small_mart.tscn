@@ -9,7 +9,10 @@
 [ext_resource type="Texture2D" uid="uid://cvu6kmn6nedqk" path="res://assets/decore.png" id="7_k6aeh"]
 [ext_resource type="Texture2D" uid="uid://ckivi71by5oyh" path="res://assets/shelfs.png" id="8_5ws4m"]
 [ext_resource type="Script" uid="uid://buvgxytu1w125" path="res://scene/freezer_area.gd" id="8_eu7f0"]
+[ext_resource type="Texture2D" uid="uid://bmvqq0kr6jkk" path="res://assets/vegitables.png" id="9_1ng4t"]
 [ext_resource type="PackedScene" uid="uid://dijroag1dpq5n" path="res://scene/freezer_shop_ui.tscn" id="10_hpj8r"]
+[ext_resource type="Script" uid="uid://duaakbl42otn6" path="res://scene/vegitable_reck.gd" id="12_dyhc1"]
+[ext_resource type="PackedScene" uid="uid://df8kfc0dha2cx" path="res://scene/veggie_rack_ui.tscn" id="13_m6g8c"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hq8ic"]
 texture = ExtResource("2_jt48d")
@@ -58,8 +61,20 @@ b = Vector2(319, 2)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ijeb4"]
 size = Vector2(91, 47)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qhude"]
+size = Vector2(85, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_07ajx"]
+size = Vector2(83, 43)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_udj8g"]
 size = Vector2(92, 72)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w2f55"]
+size = Vector2(85, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_73gsv"]
+size = Vector2(84, 85)
 
 [node name="small mart" type="Node2D" unique_id=981279923]
 
@@ -135,6 +150,18 @@ shape = SubResource("SegmentShape2D_mel2l")
 position = Vector2(174.5, -453.5)
 shape = SubResource("RectangleShape2D_ijeb4")
 
+[node name="v boundary" type="StaticBody2D" parent="static body" unique_id=201761074]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="static body/v boundary" unique_id=1647847346]
+position = Vector2(168.5, -143)
+shape = SubResource("RectangleShape2D_qhude")
+
+[node name="s boundary" type="StaticBody2D" parent="static body" unique_id=1662456258]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="static body/s boundary" unique_id=948007135]
+position = Vector2(-157.5, -143.5)
+shape = SubResource("RectangleShape2D_07ajx")
+
 [node name="extras" type="Node" parent="." unique_id=904269700]
 
 [node name="Cashier" type="Sprite2D" parent="extras" unique_id=589417946]
@@ -158,10 +185,174 @@ texture = ExtResource("7_k6aeh")
 region_enabled = true
 region_rect = Rect2(0, 34.063118, 40, 46.436882)
 
-[node name="FreezerArea" type="Area2D" parent="." unique_id=1637823167]
+[node name="Shelfs" type="Sprite2D" parent="extras" unique_id=452853607]
+z_index = -3
+position = Vector2(169.25, -124.75)
+scale = Vector2(1.9358975, 1.6081082)
+texture = ExtResource("8_5ws4m")
+region_enabled = true
+region_rect = Rect2(40.196255, 0, 39.803745, 37.208057)
+
+[node name="vegiiissss" type="Node" parent="." unique_id=61494898]
+
+[node name="Vegitables" type="Sprite2D" parent="vegiiissss" unique_id=936298020]
+z_index = -2
+position = Vector2(137, -150)
+scale = Vector2(0.6764706, 0.6764706)
+texture = ExtResource("9_1ng4t")
+region_enabled = true
+region_rect = Rect2(0, 0, 34.962036, 43.71867)
+
+[node name="Vegitables2" type="Sprite2D" parent="vegiiissss" unique_id=563974276]
+z_index = -2
+position = Vector2(139, -144)
+scale = Vector2(0.6764706, 0.6764706)
+texture = ExtResource("9_1ng4t")
+region_enabled = true
+region_rect = Rect2(0, 0, 34.962036, 43.71867)
+
+[node name="Vegitables3" type="Sprite2D" parent="vegiiissss" unique_id=1359772907]
+z_index = -2
+position = Vector2(147, -151)
+scale = Vector2(0.6764706, 0.6764706)
+texture = ExtResource("9_1ng4t")
+region_enabled = true
+region_rect = Rect2(0, 0, 34.962036, 43.71867)
+
+[node name="Vegitables4" type="Sprite2D" parent="vegiiissss" unique_id=830859606]
+z_index = -2
+position = Vector2(151, -143)
+scale = Vector2(0.6764706, 0.6764706)
+texture = ExtResource("9_1ng4t")
+region_enabled = true
+region_rect = Rect2(0, 0, 34.962036, 43.71867)
+
+[node name="Vegitables5" type="Sprite2D" parent="vegiiissss" unique_id=56708557]
+z_index = -2
+position = Vector2(158, -151)
+scale = Vector2(0.6764706, 0.6764706)
+texture = ExtResource("9_1ng4t")
+region_enabled = true
+region_rect = Rect2(0, 0, 34.962036, 43.71867)
+
+[node name="Vegitables6" type="Sprite2D" parent="vegiiissss" unique_id=1812084700]
+z_index = -2
+position = Vector2(161, -144)
+scale = Vector2(0.6764706, 0.6764706)
+texture = ExtResource("9_1ng4t")
+region_enabled = true
+region_rect = Rect2(0, 0, 34.962036, 43.71867)
+
+[node name="Vegitables7" type="Sprite2D" parent="vegiiissss" unique_id=1736845851]
+z_index = -2
+position = Vector2(180, -147)
+scale = Vector2(0.6764706, 0.6764706)
+texture = ExtResource("9_1ng4t")
+region_enabled = true
+region_rect = Rect2(38.773514, 0, 42.059273, 38.07239)
+
+[node name="Vegitables8" type="Sprite2D" parent="vegiiissss" unique_id=1198702139]
+z_index = -2
+position = Vector2(180.99998, -141)
+scale = Vector2(0.6764706, 0.6764706)
+texture = ExtResource("9_1ng4t")
+region_enabled = true
+region_rect = Rect2(38.773514, 0, 42.059273, 38.07239)
+
+[node name="Vegitables9" type="Sprite2D" parent="vegiiissss" unique_id=1814362802]
+z_index = -2
+position = Vector2(190.99998, -145)
+scale = Vector2(0.6764706, 0.6764706)
+texture = ExtResource("9_1ng4t")
+region_enabled = true
+region_rect = Rect2(38.773514, 0, 42.059273, 38.07239)
+
+[node name="Vegitables10" type="Sprite2D" parent="vegiiissss" unique_id=612323583]
+z_index = -2
+position = Vector2(195, -140)
+scale = Vector2(0.6764706, 0.6764706)
+texture = ExtResource("9_1ng4t")
+region_enabled = true
+region_rect = Rect2(38.773514, 0, 42.059273, 38.07239)
+
+[node name="Vegitables11" type="Sprite2D" parent="vegiiissss" unique_id=758773548]
+z_index = -2
+position = Vector2(137.99998, -113)
+rotation = -0.37350047
+scale = Vector2(0.6764706, 0.6764706)
+texture = ExtResource("9_1ng4t")
+region_enabled = true
+region_rect = Rect2(39.474503, 38.20385, 38.270355, 41.927826)
+
+[node name="Vegitables12" type="Sprite2D" parent="vegiiissss" unique_id=2083957754]
+z_index = -2
+position = Vector2(145, -114.99999)
+rotation = 0.12391838
+scale = Vector2(0.6764706, 0.6764706)
+texture = ExtResource("9_1ng4t")
+region_enabled = true
+region_rect = Rect2(39.474503, 38.20385, 38.270355, 41.927826)
+
+[node name="Vegitables13" type="Sprite2D" parent="vegiiissss" unique_id=297479901]
+z_index = -2
+position = Vector2(154, -115.00001)
+rotation = -0.24958208
+scale = Vector2(0.6764706, 0.6764706)
+texture = ExtResource("9_1ng4t")
+region_enabled = true
+region_rect = Rect2(39.474503, 38.20385, 38.270355, 41.927826)
+
+[node name="Vegitables14" type="Sprite2D" parent="vegiiissss" unique_id=401262539]
+z_index = -2
+position = Vector2(162.00002, -116)
+rotation = -0.24958208
+scale = Vector2(0.6764706, 0.6764706)
+texture = ExtResource("9_1ng4t")
+region_enabled = true
+region_rect = Rect2(39.474503, 38.20385, 38.270355, 41.927826)
+
+[node name="Vegitables15" type="Sprite2D" parent="vegiiissss" unique_id=1110502997]
+z_index = -2
+position = Vector2(180, -116)
+rotation = -0.24958208
+scale = Vector2(0.6764706, 0.6764706)
+texture = ExtResource("9_1ng4t")
+region_enabled = true
+region_rect = Rect2(4.775589, 45.849262, 26.988037, 32.52994)
+
+[node name="Vegitables16" type="Sprite2D" parent="vegiiissss" unique_id=142046723]
+z_index = -2
+position = Vector2(186.00002, -120.00001)
+rotation = -3.111922
+scale = Vector2(0.6764706, 0.6764706)
+texture = ExtResource("9_1ng4t")
+region_enabled = true
+region_rect = Rect2(4.775589, 45.849262, 26.988037, 32.52994)
+
+[node name="Vegitables17" type="Sprite2D" parent="vegiiissss" unique_id=1314124457]
+z_index = -2
+position = Vector2(202, -118)
+rotation = -3.111922
+scale = Vector2(0.6764706, 0.6764706)
+texture = ExtResource("9_1ng4t")
+region_enabled = true
+region_rect = Rect2(4.775589, 45.849262, 26.988037, 32.52994)
+
+[node name="Vegitables18" type="Sprite2D" parent="vegiiissss" unique_id=936790609]
+z_index = -2
+position = Vector2(193, -116.00001)
+rotation = -3.111922
+scale = Vector2(0.6764706, 0.6764706)
+texture = ExtResource("9_1ng4t")
+region_enabled = true
+region_rect = Rect2(4.775589, 45.849262, 26.988037, 32.52994)
+
+[node name="shelfs" type="Node" parent="." unique_id=1303610221]
+
+[node name="FreezerArea" type="Area2D" parent="shelfs" unique_id=1637823167]
 script = ExtResource("8_eu7f0")
 
-[node name="Sprite2D" type="Sprite2D" parent="FreezerArea" unique_id=264452319]
+[node name="Sprite2D" type="Sprite2D" parent="shelfs/FreezerArea" unique_id=264452319]
 z_index = -2
 position = Vector2(176, -442)
 scale = Vector2(2.3333335, 2.3333333)
@@ -169,14 +360,57 @@ texture = ExtResource("8_5ws4m")
 region_enabled = true
 region_rect = Rect2(0, 43.80056, 40.74026, 36.19944)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="FreezerArea" unique_id=1020480745]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="shelfs/FreezerArea" unique_id=1020480745]
 position = Vector2(175, -438)
 shape = SubResource("RectangleShape2D_udj8g")
 
-[node name="PromptLabel" type="Label" parent="FreezerArea" unique_id=55042389]
+[node name="PromptLabel" type="Label" parent="shelfs/FreezerArea" unique_id=55042389]
 offset_left = 186.0
 offset_top = -469.0
 offset_right = 226.0
 offset_bottom = -446.0
 
-[node name="FreezerShopUI" parent="." unique_id=1339832004 instance=ExtResource("10_hpj8r")]
+[node name="FreezerShopUI" parent="shelfs" unique_id=1339832004 instance=ExtResource("10_hpj8r")]
+
+[node name="vegitable reck" type="Area2D" parent="shelfs" unique_id=72045272]
+script = ExtResource("12_dyhc1")
+
+[node name="Sprite2D" type="Sprite2D" parent="shelfs/vegitable reck" unique_id=1641196936]
+z_index = -1
+position = Vector2(168, -122)
+scale = Vector2(2.2179487, 2.2179487)
+texture = ExtResource("8_5ws4m")
+region_enabled = true
+region_rect = Rect2(0, 0, 39.42919, 43.15736)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="shelfs/vegitable reck" unique_id=1021734364]
+position = Vector2(167.5, -123)
+shape = SubResource("RectangleShape2D_w2f55")
+
+[node name="PromptLabel" type="Label" parent="shelfs/vegitable reck" unique_id=2083818095]
+offset_left = 165.0
+offset_top = -143.0
+offset_right = 205.0
+offset_bottom = -120.0
+
+[node name="veggie_rack_ui" parent="shelfs" unique_id=736466375 instance=ExtResource("13_m6g8c")]
+
+[node name="snacks rack" type="Area2D" parent="shelfs" unique_id=1917816135]
+
+[node name="Sprite2D" type="Sprite2D" parent="shelfs/snacks rack" unique_id=1847393238]
+z_index = -2
+position = Vector2(-158, -122.00001)
+scale = Vector2(2.3611112, 2.3611112)
+texture = ExtResource("8_5ws4m")
+region_enabled = true
+region_rect = Rect2(41.16868, 43.263523, 38.83132, 36.736477)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="shelfs/snacks rack" unique_id=275570298]
+position = Vector2(-158, -122)
+shape = SubResource("RectangleShape2D_73gsv")
+
+[node name="PromptLabel" type="Label" parent="shelfs/snacks rack" unique_id=1302038288]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="snacks" type="Node" parent="." unique_id=1992868847]
