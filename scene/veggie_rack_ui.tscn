@@ -114,7 +114,7 @@ offset_left = 381.0
 offset_top = 306.0
 offset_right = 497.0
 offset_bottom = 326.0
-color = Color(0.14453214, 0.119646214, 0.05978235, 1)
+color = Color(0.14509805, 0.12156863, 0.05882353, 1)
 
 [node name="Label" type="Label" parent="NAMES/ColorRect2" unique_id=1119576058]
 layout_mode = 0

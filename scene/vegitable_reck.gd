@@ -1,141 +1,127 @@
 extends Area2D
 
-const VEGGIE_SHEET := preload("res://assets/vegitables.png")
-
 @export var shop_ui_scene: PackedScene = preload("res://scene/veggie_rack_ui.tscn")
-@export var items: Array[Dictionary] = []
-@export var interact_distance: float = 110.0
+@export var interact_action: String = "interact"
+@export var prompt_text: String = "[E]"
+@export var prompt_offset: Vector2 = Vector2(0, -45)
+@export var items: Array[Dictionary] = [
+	{"id": "tomato", "name": "Tomato", "price": 5},
+	{"id": "carrot", "name": "Carrot", "price": 5},
+	{"id": "lettuce", "name": "Cucumber", "price": 5},
+	{"id": "potato", "name": "Potato", "price": 5},
+]
 
-@onready var prompt_label: Label = get_node_or_null("PromptLabel")
+@onready var rack_sprite: Node2D = get_node_or_null("Sprite2D") as Node2D
+@onready var prompt_label: Label = get_node_or_null("PromptLabel") as Label
 
-var player_in_range: Node2D = null
-var shop_ui: CanvasLayer = null
-var is_open: bool = false
+var _player_in_range: Node = null
+var _shop_ui: CanvasLayer = null
+var _shop_open: bool = false
 
 func _ready() -> void:
-	if items.is_empty():
-		items = _build_default_veggie_items()
-
 	monitoring = true
-	if prompt_label:
-		prompt_label.text = "[E]"
-		prompt_label.z_index = 100
-		prompt_label.visible = false
-
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
+	_setup_prompt()
+	_setup_shop_ui()
+	_set_prompt(false)
+	call_deferred("_sync_overlap")
 
-	if shop_ui_scene:
-		shop_ui = shop_ui_scene.instantiate()
-		get_tree().current_scene.call_deferred("add_child", shop_ui)
-		shop_ui.call_deferred("connect", "closed", _on_shop_closed)
+func _setup_prompt() -> void:
+	if prompt_label == null:
+		prompt_label = Label.new()
+		prompt_label.name = "PromptLabel"
+		add_child(prompt_label)
+	prompt_label.top_level = true
+	prompt_label.text = prompt_text
+	prompt_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	prompt_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	prompt_label.z_index = 200
+	prompt_label.add_theme_font_size_override("font_size", 18)
+	prompt_label.add_theme_color_override("font_color", Color.WHITE)
+	prompt_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	prompt_label.add_theme_constant_override("outline_size", 4)
+	prompt_label.reset_size()
+	_update_prompt_position()
 
-func _process(_delta: float) -> void:
-	var candidate := _find_nearby_player()
-	if candidate != null:
-		if player_in_range != candidate:
-			_set_player_in_range(candidate)
-		elif prompt_label:
-			prompt_label.visible = not is_open
-	elif player_in_range != null and not _body_is_overlapping(player_in_range):
-		_clear_player_in_range()
+func _update_prompt_position() -> void:
+	if prompt_label == null:
+		return
+	var anchor_pos: Vector2 = rack_sprite.global_position if rack_sprite != null else global_position
+	prompt_label.global_position = anchor_pos + prompt_offset - (prompt_label.size * 0.5)
 
-func _body_is_overlapping(body: Node2D) -> bool:
-	return body in get_overlapping_bodies()
+func _setup_shop_ui() -> void:
+	for child in get_children():
+		if child is CanvasLayer and child.has_method("open_shop"):
+			_shop_ui = child as CanvasLayer
+			break
+	if _shop_ui == null and shop_ui_scene != null:
+		_shop_ui = shop_ui_scene.instantiate() as CanvasLayer
+		if _shop_ui:
+			add_child(_shop_ui)
+	if _shop_ui:
+		if _shop_ui.has_signal("closed") and not _shop_ui.closed.is_connected(_on_shop_closed):
+			_shop_ui.closed.connect(_on_shop_closed)
+		if _shop_ui.has_signal("item_purchased") and not _shop_ui.item_purchased.is_connected(_on_item_purchased):
+			_shop_ui.item_purchased.connect(_on_item_purchased)
 
-func _find_nearby_player() -> Node2D:
-	for node in get_tree().get_nodes_in_group("player"):
-		if node is Node2D and global_position.distance_to(node.global_position) <= interact_distance:
-			return node
+func _set_prompt(show_it: bool) -> void:
+	if prompt_label == null:
+		return
+	var visible_now: bool = show_it and not _shop_open and _player_in_range != null
+	if visible_now:
+		_update_prompt_position()
+	prompt_label.visible = visible_now
 
-	var root := get_tree().current_scene
-	if root:
-		var found := _find_player_recursive(root)
-		if found != null and global_position.distance_to(found.global_position) <= interact_distance:
-			return found
-	return null
+func _is_player(node: Node) -> bool:
+	if node == null:
+		return false
+	if node.is_in_group("player") or node.name.to_lower().contains("player"):
+		return true
+	var p := node.get_parent()
+	return p != null and (p.is_in_group("player") or p.name.to_lower().contains("player"))
 
-func _find_player_recursive(node: Node) -> Node2D:
-	if node is CharacterBody2D and node.name.to_lower().contains("player"):
-		return node
-	for child in node.get_children():
-		var res := _find_player_recursive(child)
-		if res != null:
-			return res
-	return null
+func _sync_overlap() -> void:
+	for body in get_overlapping_bodies():
+		if _is_player(body):
+			_player_in_range = body
+			_set_prompt(true)
+			return
+	_player_in_range = null
+	_set_prompt(false)
 
-func _set_player_in_range(body: Node2D) -> void:
-	player_in_range = body
-	if prompt_label:
-		prompt_label.visible = not is_open
+func _on_body_entered(body: Node) -> void:
+	if _is_player(body):
+		_player_in_range = body
+		_set_prompt(true)
 
-func _clear_player_in_range() -> void:
-	player_in_range = null
-	if prompt_label:
-		prompt_label.visible = false
-	_close_shop()
-
-func _build_default_veggie_items() -> Array[Dictionary]:
-	var tex_size := VEGGIE_SHEET.get_size()
-	var half := tex_size * 0.5
-
-	return [
-		{"id": "tomato", "name": "Tomato", "price": 10, "icon": _make_atlas(Rect2(Vector2.ZERO, half))},
-		{"id": "carrot", "name": "Carrot", "price": 12, "icon": _make_atlas(Rect2(Vector2(half.x, 0.0), half))},
-		{"id": "lettuce", "name": "Lettuce", "price": 15, "icon": _make_atlas(Rect2(Vector2(0.0, half.y), half))},
-		{"id": "potato", "name": "Potato", "price": 14, "icon": _make_atlas(Rect2(half, half))},
-	]
-
-func _make_atlas(region: Rect2) -> AtlasTexture:
-	var atlas := AtlasTexture.new()
-	atlas.atlas = VEGGIE_SHEET
-	atlas.region = region
-	return atlas
-
-func _on_body_entered(body: Node2D) -> void:
-	if body is CharacterBody2D or body.is_in_group("player"):
-		_set_player_in_range(body)
-
-func _on_body_exited(body: Node2D) -> void:
-	if body == player_in_range:
-		_clear_player_in_range()
+func _on_body_exited(body: Node) -> void:
+	if body == _player_in_range or _is_player(body):
+		_player_in_range = null
+		_set_prompt(false)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if player_in_range == null:
+	if _shop_open or _player_in_range == null:
 		return
-
-	var pressed_e := false
-	if InputMap.has_action("interact") and event.is_action_pressed("interact"):
-		pressed_e = true
-	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
-		pressed_e = true
-
-	if pressed_e:
+	var pressed: bool = (
+		(InputMap.has_action(interact_action) and event.is_action_pressed(interact_action))
+		or (event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E)
+	)
+	if pressed:
 		get_viewport().set_input_as_handled()
-		if is_open:
-			_close_shop()
-		else:
-			_open_shop()
-
-func _open_shop() -> void:
-	if shop_ui == null:
-		return
-	is_open = true
-	if prompt_label:
-		prompt_label.visible = false
-	shop_ui.open_shop(items, player_in_range)
-	if player_in_range and "can_move" in player_in_range:
-		player_in_range.can_move = false
-
-func _close_shop() -> void:
-	if not is_open:
-		return
-	if shop_ui:
-		shop_ui.close_shop()
+		_shop_open = true
+		_set_prompt(false)
+		if "can_move" in _player_in_range:
+			_player_in_range.can_move = false
+		if _shop_ui and _shop_ui.has_method("open_shop"):
+			_shop_ui.open_shop(items, _player_in_range)
 
 func _on_shop_closed() -> void:
-	is_open = false
-	if player_in_range != null and prompt_label:
-		prompt_label.visible = true
-	if player_in_range and "can_move" in player_in_range:
-		player_in_range.can_move = true
+	_shop_open = false
+	if _player_in_range and "can_move" in _player_in_range:
+		_player_in_range.can_move = true
+	_sync_overlap()
+
+func _on_item_purchased(_item: Dictionary) -> void:
+	if _player_in_range and "has_grocery" in _player_in_range:
+		_player_in_range.has_grocery = true

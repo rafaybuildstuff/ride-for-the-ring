@@ -1,0 +1,160 @@
+[gd_scene format=3 uid="uid://x5xo4dhdcyei"]
+
+[ext_resource type="Texture2D" uid="uid://c5j0far05ockv" path="res://assets/shelfs inside.png" id="1_bnteq"]
+[ext_resource type="Script" uid="uid://cepjdjovxr7dy" path="res://scene/fruits_rack.gd" id="1_m4ywy"]
+[ext_resource type="Texture2D" uid="uid://dcw3anb7s7dwk" path="res://assets/fruits.png" id="2_m4ywy"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_mel2l"]
+font_size = 45
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mel2l"]
+atlas = ExtResource("1_bnteq")
+region = Rect2(0, 0, 40.095383, 40.12817)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3cfvr"]
+atlas = ExtResource("2_m4ywy")
+region = Rect2(0, 0, 41.5269, 38.302715)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lxoxb"]
+atlas = ExtResource("2_m4ywy")
+region = Rect2(0, 39.729847, 36.66417, 39.000103)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_udj8g"]
+atlas = ExtResource("2_m4ywy")
+region = Rect2(41.282593, 42.808804, 38.717407, 35.921146)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ijeb4"]
+atlas = ExtResource("2_m4ywy")
+region = Rect2(41.282593, 81.80891, 38.717407, 38.191093)
+
+[node name="fruit inside" type="CanvasLayer" unique_id=368066815]
+script = ExtResource("1_m4ywy")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=60478278]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.34509805)
+
+[node name="Label" type="Label" parent="." unique_id=1089408325]
+offset_left = 418.0
+offset_top = 47.0
+offset_right = 673.0
+offset_bottom = 110.0
+text = "ESC TO EXIT"
+label_settings = SubResource("LabelSettings_mel2l")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=650332646]
+offset_left = 311.0
+offset_top = 127.0
+offset_right = 791.0
+offset_bottom = 607.0
+texture = SubResource("AtlasTexture_mel2l")
+
+[node name="WATERMELON" type="TextureButton" parent="TextureRect" unique_id=1483369374]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 19.0
+offset_right = 73.0
+offset_bottom = 59.0
+scale = Vector2(4, 4)
+texture_normal = SubResource("AtlasTexture_3cfvr")
+
+[node name="BANANA" type="TextureButton" parent="TextureRect" unique_id=1410705699]
+layout_mode = 0
+offset_left = 273.0
+offset_top = 23.0
+offset_right = 313.0
+offset_bottom = 63.0
+scale = Vector2(4, 4)
+texture_normal = SubResource("AtlasTexture_lxoxb")
+
+[node name="ORANGE" type="TextureButton" parent="TextureRect" unique_id=1508191148]
+layout_mode = 0
+offset_left = 10.000004
+offset_top = 236.0
+offset_right = 50.000004
+offset_bottom = 276.0
+scale = Vector2(5, 5)
+texture_normal = SubResource("AtlasTexture_udj8g")
+
+[node name="STRAWBERRY" type="TextureButton" parent="TextureRect" unique_id=1417836969]
+layout_mode = 0
+offset_left = 286.0
+offset_top = 266.0
+offset_right = 326.0
+offset_bottom = 306.0
+scale = Vector2(4, 4)
+texture_normal = SubResource("AtlasTexture_ijeb4")
+
+[node name="names" type="Node" parent="." unique_id=2046342159]
+
+[node name="ColorRect" type="ColorRect" parent="names" unique_id=1387182421]
+visible = false
+offset_left = 372.0
+offset_top = 313.0
+offset_right = 486.0
+offset_bottom = 333.0
+color = Color(0.14509805, 0.12156863, 0.05882353, 1)
+
+[node name="Label" type="Label" parent="names/ColorRect" unique_id=943608173]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 2.0
+offset_right = 111.0
+offset_bottom = 18.0
+theme_override_font_sizes/font_size = 11
+text = "WATERMELON : $10"
+
+[node name="ColorRect2" type="ColorRect" parent="names" unique_id=1789478919]
+visible = false
+offset_left = 616.0
+offset_top = 313.0
+offset_right = 730.0
+offset_bottom = 333.0
+color = Color(0.14509805, 0.12156863, 0.05882353, 1)
+
+[node name="Label" type="Label" parent="names/ColorRect2" unique_id=1992006087]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 1.0
+offset_right = 99.0
+offset_bottom = 24.0
+theme_override_font_sizes/font_size = 13
+text = "BANANA : $5"
+
+[node name="ColorRect3" type="ColorRect" parent="names" unique_id=295744499]
+visible = false
+offset_left = 619.0
+offset_top = 563.0
+offset_right = 733.0
+offset_bottom = 583.0
+color = Color(0.14509805, 0.12156863, 0.05882353, 1)
+
+[node name="Label" type="Label" parent="names/ColorRect3" unique_id=196601766]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 2.0
+offset_right = 108.0
+offset_bottom = 19.0
+theme_override_font_sizes/font_size = 12
+text = "STRAWBERRY : $5"
+
+[node name="ColorRect4" type="ColorRect" parent="names" unique_id=1838834162]
+visible = false
+offset_left = 367.0
+offset_top = 563.0
+offset_right = 481.0
+offset_bottom = 583.0
+color = Color(0.14509805, 0.12156863, 0.05882353, 1)
+
+[node name="Label" type="Label" parent="names/ColorRect4" unique_id=250550955]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 1.0
+offset_right = 110.0
+offset_bottom = 24.0
+theme_override_font_sizes/font_size = 14
+text = "ORANGE : $5"

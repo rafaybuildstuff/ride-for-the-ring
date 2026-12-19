@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b5io6ttlfoca1" path="res://assets/floor 2.png" id="2_jt48d"]
 [ext_resource type="Texture2D" uid="uid://5g0cr3kwylpj" path="res://assets/walls.png" id="3_i7eh6"]
 [ext_resource type="Texture2D" uid="uid://dl5hqb4ec7tsq" path="res://assets/edge.png" id="4_d8j8d"]
+[ext_resource type="Texture2D" uid="uid://crypk8oxytl5o" path="res://assets/decore 222.png" id="5_cbuli"]
 [ext_resource type="Texture2D" uid="uid://c77ng37ye5256" path="res://assets/cash counter.png" id="5_d8j8d"]
 [ext_resource type="Texture2D" uid="uid://djiqym2xxknkq" path="res://assets/cashier.png" id="6_h7tyg"]
 [ext_resource type="Texture2D" uid="uid://cvu6kmn6nedqk" path="res://assets/decore.png" id="7_k6aeh"]
@@ -13,6 +14,10 @@
 [ext_resource type="PackedScene" uid="uid://dijroag1dpq5n" path="res://scene/freezer_shop_ui.tscn" id="10_hpj8r"]
 [ext_resource type="Script" uid="uid://duaakbl42otn6" path="res://scene/vegitable_reck.gd" id="12_dyhc1"]
 [ext_resource type="PackedScene" uid="uid://df8kfc0dha2cx" path="res://scene/veggie_rack_ui.tscn" id="13_m6g8c"]
+[ext_resource type="Texture2D" uid="uid://1r485mhgeqsk" path="res://assets/snacks.png" id="14_5p84x"]
+[ext_resource type="Script" uid="uid://dccp5ro8xehat" path="res://scene/snacks_rack.gd" id="14_g1443"]
+[ext_resource type="Texture2D" uid="uid://dcw3anb7s7dwk" path="res://assets/fruits.png" id="16_dtokb"]
+[ext_resource type="Script" uid="uid://dve57ubcyy7bf" path="res://scene/last_shelf.gd" id="17_pph5r"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hq8ic"]
 texture = ExtResource("2_jt48d")
@@ -45,6 +50,18 @@ tile_size = Vector2i(40, 40)
 sources/0 = SubResource("TileSetAtlasSource_h7tyg")
 sources/1 = SubResource("TileSetAtlasSource_k6aeh")
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gnoid"]
+texture = ExtResource("5_cbuli")
+texture_region_size = Vector2i(30, 30)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_mel2l"]
+tile_size = Vector2i(30, 30)
+sources/0 = SubResource("TileSetAtlasSource_gnoid")
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mel2l"]
 size = Vector2(104.5, 541.5)
 
@@ -67,6 +84,9 @@ size = Vector2(85, 40)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_07ajx"]
 size = Vector2(83, 43)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cgto8"]
+size = Vector2(88, 45)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_udj8g"]
 size = Vector2(92, 72)
 
@@ -75,6 +95,9 @@ size = Vector2(85, 80)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_73gsv"]
 size = Vector2(84, 85)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_axsw2"]
+size = Vector2(84, 79)
 
 [node name="small mart" type="Node2D" unique_id=981279923]
 
@@ -105,6 +128,13 @@ tile_set = SubResource("TileSet_lxoxb")
 rendering_quadrant_size = 40
 format = 2
 layer_0/tile_data = PackedInt32Array(-655368, 65536, 1610612736, -589832, 65536, 1610612736, -524296, 65536, 1610612736, -458760, 65536, 1610612736, -393224, 65536, 1610612736, -327688, 65536, 1610612736, -262152, 65536, 1610612736, -196616, 65536, 1610612736, -131080, 65536, 1610612736, -65544, 65536, 1610612736, -8, 65536, 1610612736, -655367, 0, 0, -589831, 0, 0, -524295, 0, 0, -458759, 0, 0, -393223, 0, 0, -327687, 0, 0, -262151, 0, 0, -196615, 0, 0, -131079, 0, 0, -65543, 0, 0, -7, 0, 0, -393225, 0, 1610612737, -327689, 0, 1610612737, -262153, 0, 1610612737, -196617, 0, 1610612737, -131081, 0, 1610612737, -65545, 0, 1610612737, -9, 0, 1610612737, -786438, 65536, 0, -720902, 0, 0, -786437, 65536, 0, -720901, 0, 0, -786436, 65536, 0, -720900, 0, 0, -786435, 65536, 0, -720899, 0, 0, -786434, 65536, 0, -720898, 0, 0, -786433, 65536, 0, -720897, 0, 0, -851968, 65536, 0, -786432, 0, 0, -851967, 65536, 0, -786431, 0, 0, -851966, 65536, 0, -786430, 0, 0, -851965, 65536, 0, -786429, 0, 0, -851964, 65536, 0, -786428, 0, 0, -851963, 65536, 0, -786427, 0, 0, -720890, 0, 0, -655354, 0, 0, -589818, 0, 0, -524282, 0, 0, -458746, 0, 0, -393210, 0, 0, -327674, 0, 0, -262138, 0, 0, -196602, 0, 0, -131066, 0, 0, -65530, 0, 0, -720889, 65536, 1342177280, -655353, 65536, 1342177280, -589817, 65536, 1342177280, -524281, 65536, 1342177280, -458745, 65536, 1342177280, -393209, 65536, 1342177280, -327673, 65536, 1342177280, -262137, 65536, 1342177280, -196601, 65536, 1342177280, -131065, 65536, 1342177280, -65529, 65536, 1342177280, -851974, 0, 1, -851973, 0, 1, -851972, 0, 1, -851971, 0, 1, -851970, 0, 1, -851969, 0, 1, -917504, 0, 1, -917503, 0, 1, -917502, 0, 1, -917501, 0, 1, -917500, 0, 1, -917499, 0, 1, -655352, 0, 1342177281, -720888, 0, 1342177281, -589816, 0, 1342177281, -524280, 0, 1342177281, -458744, 0, 1342177281, -393208, 0, 1342177281, -327672, 0, 1342177281, -262136, 0, 1342177281, -196600, 0, 1342177281, -131064, 0, 1342177281, -65528, 0, 1342177281, -786440, 65537, 1, -720904, 65536, 1610612736, -786439, 65536, 0, -720903, 0, 0, -851976, 0, 1, -851975, 0, 1, -851962, 65536, 0, -786426, 0, 0, -851961, 1, 0, -786425, 65536, 1342177280, -917498, 0, 1, -917497, 0, 1, -851960, 0, 1342177281, -786424, 0, 1342177281, -786441, 0, 1610612737, -720905, 0, 1610612737, -655369, 0, 1610612737, -589833, 0, 1610612737, -524297, 0, 1610612737, -458761, 0, 1610612737)
+
+[node name="decore" type="TileMap" parent="tile maps" unique_id=773325302]
+z_index = -1
+tile_set = SubResource("TileSet_mel2l")
+rendering_quadrant_size = 30
+format = 2
+layer_0/tile_data = PackedInt32Array(-1048576, 0, 0, -720906, 65536, 1610612736, -196618, 65536, 1610612737, -1114107, 65536, 805306369, -720887, 0, 1342177281, -655351, 0, 1342177281, -589815, 0, 1342177281, -524279, 0, 1342177281, -458743, 0, 1342177281, -393207, 0, 1342177281, -327671, 0, 1342177281, -262135, 0, 1342177281, -196599, 0, 1342177281, -131063, 0, 1342177281, -65527, 0, 1342177281, -786423, 0, 1342177281, -851959, 0, 1342177281, -917495, 0, 1342177281, -983031, 0, 1342177281, -1048567, 0, 1342177281, -1114103, 0, 1342177281)
 
 [node name="static body" type="Node" parent="." unique_id=1904069158]
 
@@ -162,6 +192,12 @@ shape = SubResource("RectangleShape2D_qhude")
 position = Vector2(-157.5, -143.5)
 shape = SubResource("RectangleShape2D_07ajx")
 
+[node name="ff boundary" type="StaticBody2D" parent="static body" unique_id=430166486]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="static body/ff boundary" unique_id=934527915]
+position = Vector2(0, -233.5)
+shape = SubResource("RectangleShape2D_cgto8")
+
 [node name="extras" type="Node" parent="." unique_id=904269700]
 
 [node name="Cashier" type="Sprite2D" parent="extras" unique_id=589417946]
@@ -192,6 +228,14 @@ scale = Vector2(1.9358975, 1.6081082)
 texture = ExtResource("8_5ws4m")
 region_enabled = true
 region_rect = Rect2(40.196255, 0, 39.803745, 37.208057)
+
+[node name="Shelfs2" type="Sprite2D" parent="extras" unique_id=1532617385]
+z_index = -3
+position = Vector2(-0.5, -218.25)
+scale = Vector2(2.1944444, 2.0757575)
+texture = ExtResource("8_5ws4m")
+region_enabled = true
+region_rect = Rect2(43.074463, 0, 36.925537, 33.442715)
 
 [node name="vegiiissss" type="Node" parent="." unique_id=61494898]
 
@@ -347,6 +391,282 @@ texture = ExtResource("9_1ng4t")
 region_enabled = true
 region_rect = Rect2(4.775589, 45.849262, 26.988037, 32.52994)
 
+[node name="snacks" type="Node" parent="." unique_id=1992868847]
+
+[node name="Snacks" type="Sprite2D" parent="snacks" unique_id=1662067835]
+z_index = -1
+position = Vector2(-183, -136.00002)
+scale = Vector2(0.5595239, 0.5595238)
+texture = ExtResource("14_5p84x")
+region_enabled = true
+region_rect = Rect2(0, 0, 43.182556, 42.448532)
+
+[node name="Snacks2" type="Sprite2D" parent="snacks" unique_id=1808177980]
+z_index = -1
+position = Vector2(-167, -136.00002)
+scale = Vector2(0.5595239, 0.5595238)
+texture = ExtResource("14_5p84x")
+region_enabled = true
+region_rect = Rect2(0, 0, 43.182556, 42.448532)
+
+[node name="Snacks3" type="Sprite2D" parent="snacks" unique_id=1542171976]
+z_index = -1
+position = Vector2(-147, -127.00001)
+scale = Vector2(0.5595239, 0.5595238)
+texture = ExtResource("14_5p84x")
+region_enabled = true
+region_rect = Rect2(0.6194687, 48.25865, 42.372387, 28.96643)
+
+[node name="Snacks4" type="Sprite2D" parent="snacks" unique_id=1042865850]
+z_index = -1
+position = Vector2(-131, -127.00001)
+scale = Vector2(0.5595239, 0.5595238)
+texture = ExtResource("14_5p84x")
+region_enabled = true
+region_rect = Rect2(0.6194687, 48.25865, 42.372387, 28.96643)
+
+[node name="Snacks7" type="Sprite2D" parent="snacks" unique_id=1775277127]
+z_index = -1
+position = Vector2(-145, -133)
+scale = Vector2(0.5595239, 0.5595238)
+texture = ExtResource("14_5p84x")
+region_enabled = true
+region_rect = Rect2(0.6194687, 48.25865, 42.372387, 28.96643)
+
+[node name="Snacks8" type="Sprite2D" parent="snacks" unique_id=2092597862]
+z_index = -1
+position = Vector2(-135, -133.00002)
+scale = Vector2(0.5595239, 0.5595238)
+texture = ExtResource("14_5p84x")
+region_enabled = true
+region_rect = Rect2(0.6194687, 48.25865, 42.372387, 28.96643)
+
+[node name="Snacks9" type="Sprite2D" parent="snacks" unique_id=1095047001]
+z_index = -1
+position = Vector2(-141, -139.00002)
+scale = Vector2(0.5595239, 0.5595238)
+texture = ExtResource("14_5p84x")
+region_enabled = true
+region_rect = Rect2(0.6194687, 48.25865, 42.372387, 28.96643)
+
+[node name="Snacks5" type="Sprite2D" parent="snacks" unique_id=274877527]
+z_index = -1
+position = Vector2(-181, -96.00001)
+scale = Vector2(0.5595239, 0.5595238)
+texture = ExtResource("14_5p84x")
+region_enabled = true
+region_rect = Rect2(46.1247, 2.1545277, 31.530308, 42.448532)
+
+[node name="Snacks6" type="Sprite2D" parent="snacks" unique_id=213308773]
+z_index = -1
+position = Vector2(-166, -96.00001)
+scale = Vector2(0.5595239, 0.5595238)
+texture = ExtResource("14_5p84x")
+region_enabled = true
+region_rect = Rect2(46.1247, 2.1545277, 31.530308, 42.448532)
+
+[node name="Snacks10" type="Sprite2D" parent="snacks" unique_id=242944182]
+z_index = -1
+position = Vector2(-145.72322, -96.857155)
+scale = Vector2(0.61309546, 0.6130954)
+texture = ExtResource("14_5p84x")
+region_enabled = true
+region_rect = Rect2(47.062523, 47.78015, 27.051292, 32.557312)
+
+[node name="Snacks11" type="Sprite2D" parent="snacks" unique_id=924481573]
+z_index = -1
+position = Vector2(-132, -96.857155)
+scale = Vector2(0.61309546, 0.6130954)
+texture = ExtResource("14_5p84x")
+region_enabled = true
+region_rect = Rect2(47.062523, 47.78015, 27.051292, 32.557312)
+
+[node name="fruits" type="Node" parent="." unique_id=1719770035]
+
+[node name="Fruits" type="Sprite2D" parent="fruits" unique_id=861731695]
+z_index = -2
+position = Vector2(-32, -238)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("16_dtokb")
+region_enabled = true
+region_rect = Rect2(0, 0, 42.133728, 39.94879)
+
+[node name="Fruits2" type="Sprite2D" parent="fruits" unique_id=943294656]
+z_index = -2
+position = Vector2(-19, -238)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("16_dtokb")
+region_enabled = true
+region_rect = Rect2(0, 0, 42.133728, 39.94879)
+
+[node name="Fruits3" type="Sprite2D" parent="fruits" unique_id=375990530]
+z_index = -2
+position = Vector2(-8, -238)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("16_dtokb")
+region_enabled = true
+region_rect = Rect2(0, 0, 42.133728, 39.94879)
+
+[node name="Fruits4" type="Sprite2D" parent="fruits" unique_id=923653434]
+z_index = -2
+position = Vector2(32, -238)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("16_dtokb")
+region_enabled = true
+region_rect = Rect2(38.18405, 0.19784355, 42.133728, 39.94879)
+
+[node name="Fruits5" type="Sprite2D" parent="fruits" unique_id=1052260234]
+z_index = -2
+position = Vector2(18, -242)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("16_dtokb")
+region_enabled = true
+region_rect = Rect2(38.18405, 0.19784355, 42.133728, 39.94879)
+
+[node name="Fruits6" type="Sprite2D" parent="fruits" unique_id=1682601496]
+z_index = -2
+position = Vector2(12, -237)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("16_dtokb")
+region_enabled = true
+region_rect = Rect2(38.18405, 0.19784355, 42.133728, 39.94879)
+
+[node name="Fruits7" type="Sprite2D" parent="fruits" unique_id=759735267]
+z_index = -2
+position = Vector2(33, -241)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("16_dtokb")
+region_enabled = true
+region_rect = Rect2(3.1655197, 38.975426, 42.133728, 39.94879)
+
+[node name="Fruits8" type="Sprite2D" parent="fruits" unique_id=1925439564]
+z_index = -2
+position = Vector2(27, -238)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("16_dtokb")
+region_enabled = true
+region_rect = Rect2(3.1655197, 38.975426, 42.133728, 39.94879)
+
+[node name="Fruits9" type="Sprite2D" parent="fruits" unique_id=184124245]
+z_index = -2
+position = Vector2(17, -243)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("16_dtokb")
+region_enabled = true
+region_rect = Rect2(3.1655197, 38.975426, 42.133728, 39.94879)
+
+[node name="Fruits10" type="Sprite2D" parent="fruits" unique_id=1092885645]
+z_index = -2
+position = Vector2(12, -238)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("16_dtokb")
+region_enabled = true
+region_rect = Rect2(3.1655197, 38.975426, 42.133728, 39.94879)
+
+[node name="Fruits11" type="Sprite2D" parent="fruits" unique_id=2128816889]
+z_index = -2
+position = Vector2(-34, -218)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("16_dtokb")
+region_enabled = true
+region_rect = Rect2(36.403446, 41.151726, 42.133728, 39.94879)
+
+[node name="Fruits12" type="Sprite2D" parent="fruits" unique_id=1403017023]
+z_index = -2
+position = Vector2(-29, -213)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("16_dtokb")
+region_enabled = true
+region_rect = Rect2(36.403446, 41.151726, 42.133728, 39.94879)
+
+[node name="Fruits13" type="Sprite2D" parent="fruits" unique_id=489269725]
+z_index = -2
+position = Vector2(-20, -217)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("16_dtokb")
+region_enabled = true
+region_rect = Rect2(36.403446, 41.151726, 42.133728, 39.94879)
+
+[node name="Fruits14" type="Sprite2D" parent="fruits" unique_id=1794103532]
+z_index = -2
+position = Vector2(-15, -213)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("16_dtokb")
+region_enabled = true
+region_rect = Rect2(36.403446, 41.151726, 42.133728, 39.94879)
+
+[node name="Fruits16" type="Sprite2D" parent="fruits" unique_id=919549722]
+z_index = -2
+position = Vector2(7.999999, -212)
+scale = Vector2(0.32894737, 0.3289474)
+texture = ExtResource("16_dtokb")
+region_enabled = true
+region_rect = Rect2(40.26609, 79.74987, 38.797752, 39.533722)
+
+[node name="Fruits17" type="Sprite2D" parent="fruits" unique_id=1317796595]
+z_index = -2
+position = Vector2(13, -216.99998)
+scale = Vector2(0.32894737, 0.3289474)
+texture = ExtResource("16_dtokb")
+region_enabled = true
+region_rect = Rect2(40.26609, 79.74987, 38.797752, 39.533722)
+
+[node name="Fruits18" type="Sprite2D" parent="fruits" unique_id=1598682212]
+z_index = -2
+position = Vector2(24, -211.99998)
+scale = Vector2(0.32894737, 0.3289474)
+texture = ExtResource("16_dtokb")
+region_enabled = true
+region_rect = Rect2(40.26609, 79.74987, 38.797752, 39.533722)
+
+[node name="Fruits19" type="Sprite2D" parent="fruits" unique_id=147031642]
+z_index = -2
+position = Vector2(33, -218)
+scale = Vector2(0.32894737, 0.3289474)
+texture = ExtResource("16_dtokb")
+region_enabled = true
+region_rect = Rect2(40.26609, 79.74987, 38.797752, 39.533722)
+
+[node name="Fruits20" type="Sprite2D" parent="fruits" unique_id=167448304]
+z_index = -2
+position = Vector2(32, -211.99998)
+scale = Vector2(0.32894737, 0.3289474)
+texture = ExtResource("16_dtokb")
+region_enabled = true
+region_rect = Rect2(1.8841858, 79.35418, 38.797752, 39.533722)
+
+[node name="Fruits21" type="Sprite2D" parent="fruits" unique_id=419009506]
+z_index = -2
+position = Vector2(26, -218)
+scale = Vector2(0.32894737, 0.3289474)
+texture = ExtResource("16_dtokb")
+region_enabled = true
+region_rect = Rect2(1.8841858, 79.35418, 38.797752, 39.533722)
+
+[node name="Fruits22" type="Sprite2D" parent="fruits" unique_id=752295492]
+z_index = -2
+position = Vector2(18, -211.99998)
+scale = Vector2(0.32894737, 0.3289474)
+texture = ExtResource("16_dtokb")
+region_enabled = true
+region_rect = Rect2(1.8841858, 79.35418, 38.797752, 39.533722)
+
+[node name="Fruits23" type="Sprite2D" parent="fruits" unique_id=53353448]
+z_index = -2
+position = Vector2(19, -220)
+scale = Vector2(0.32894737, 0.3289474)
+texture = ExtResource("16_dtokb")
+region_enabled = true
+region_rect = Rect2(1.8841858, 79.35418, 38.797752, 39.533722)
+
+[node name="Fruits15" type="Sprite2D" parent="fruits" unique_id=428413507]
+z_index = -2
+position = Vector2(-8, -217)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("16_dtokb")
+region_enabled = true
+region_rect = Rect2(36.403446, 41.151726, 42.133728, 39.94879)
+
 [node name="shelfs" type="Node" parent="." unique_id=1303610221]
 
 [node name="FreezerArea" type="Area2D" parent="shelfs" unique_id=1637823167]
@@ -396,6 +716,7 @@ offset_bottom = -120.0
 [node name="veggie_rack_ui" parent="shelfs" unique_id=736466375 instance=ExtResource("13_m6g8c")]
 
 [node name="snacks rack" type="Area2D" parent="shelfs" unique_id=1917816135]
+script = ExtResource("14_g1443")
 
 [node name="Sprite2D" type="Sprite2D" parent="shelfs/snacks rack" unique_id=1847393238]
 z_index = -2
@@ -410,7 +731,27 @@ position = Vector2(-158, -122)
 shape = SubResource("RectangleShape2D_73gsv")
 
 [node name="PromptLabel" type="Label" parent="shelfs/snacks rack" unique_id=1302038288]
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = -199.0
+offset_top = -140.0
+offset_right = -159.0
+offset_bottom = -117.0
 
-[node name="snacks" type="Node" parent="." unique_id=1992868847]
+[node name="last shelf" type="Area2D" parent="shelfs" unique_id=1506827918]
+script = ExtResource("17_pph5r")
+
+[node name="Sprite2D" type="Sprite2D" parent="shelfs/last shelf" unique_id=379255380]
+z_index = -1
+position = Vector2(0, -217)
+scale = Vector2(2.198718, 2.1987183)
+texture = ExtResource("8_5ws4m")
+region_enabled = true
+region_rect = Rect2(0, 0, 39.938465, 42.822155)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="shelfs/last shelf" unique_id=1638311625]
+position = Vector2(0, -216.5)
+shape = SubResource("RectangleShape2D_axsw2")
+
+[node name="PromptLabel" type="Label" parent="shelfs/last shelf" unique_id=629541906]
+offset_top = -239.0
+offset_right = 40.0
+offset_bottom = -216.0
