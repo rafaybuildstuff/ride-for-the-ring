@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://djiqym2xxknkq" path="res://assets/cashier.png" id="6_h7tyg"]
 [ext_resource type="Texture2D" uid="uid://cvu6kmn6nedqk" path="res://assets/decore.png" id="7_k6aeh"]
 [ext_resource type="Texture2D" uid="uid://ckivi71by5oyh" path="res://assets/shelfs.png" id="8_5ws4m"]
+[ext_resource type="Script" uid="uid://buvgxytu1w125" path="res://scene/freezer_area.gd" id="8_eu7f0"]
+[ext_resource type="PackedScene" uid="uid://dijroag1dpq5n" path="res://scene/freezer_shop_ui.tscn" id="10_hpj8r"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hq8ic"]
 texture = ExtResource("2_jt48d")
@@ -53,8 +55,11 @@ size = Vector2(167, 90)
 a = Vector2(-304, 1)
 b = Vector2(319, 2)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ijeb4"]
+size = Vector2(91, 47)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_udj8g"]
-size = Vector2(92, 50)
+size = Vector2(92, 72)
 
 [node name="small mart" type="Node2D" unique_id=981279923]
 
@@ -124,6 +129,12 @@ shape = SubResource("RectangleShape2D_lxoxb")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="static body/StaticBody2D" unique_id=715586720]
 shape = SubResource("SegmentShape2D_mel2l")
 
+[node name="f boundary" type="StaticBody2D" parent="static body" unique_id=708389255]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="static body/f boundary" unique_id=897971994]
+position = Vector2(174.5, -453.5)
+shape = SubResource("RectangleShape2D_ijeb4")
+
 [node name="extras" type="Node" parent="." unique_id=904269700]
 
 [node name="Cashier" type="Sprite2D" parent="extras" unique_id=589417946]
@@ -147,9 +158,10 @@ texture = ExtResource("7_k6aeh")
 region_enabled = true
 region_rect = Rect2(0, 34.063118, 40, 46.436882)
 
-[node name="freezer" type="Area2D" parent="." unique_id=1637823167]
+[node name="FreezerArea" type="Area2D" parent="." unique_id=1637823167]
+script = ExtResource("8_eu7f0")
 
-[node name="Sprite2D" type="Sprite2D" parent="freezer" unique_id=264452319]
+[node name="Sprite2D" type="Sprite2D" parent="FreezerArea" unique_id=264452319]
 z_index = -2
 position = Vector2(176, -442)
 scale = Vector2(2.3333335, 2.3333333)
@@ -157,6 +169,14 @@ texture = ExtResource("8_5ws4m")
 region_enabled = true
 region_rect = Rect2(0, 43.80056, 40.74026, 36.19944)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="freezer" unique_id=1020480745]
-position = Vector2(175, -449)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FreezerArea" unique_id=1020480745]
+position = Vector2(175, -438)
 shape = SubResource("RectangleShape2D_udj8g")
+
+[node name="PromptLabel" type="Label" parent="FreezerArea" unique_id=55042389]
+offset_left = 186.0
+offset_top = -469.0
+offset_right = 226.0
+offset_bottom = -446.0
+
+[node name="FreezerShopUI" parent="." unique_id=1339832004 instance=ExtResource("10_hpj8r")]

@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://dijroag1dpq5n"]
+
+[ext_resource type="Script" uid="uid://dnawcxew65vu" path="res://scene/freezer_shop_ui.gd" id="1_ddung"]
+[ext_resource type="Texture2D" uid="uid://c5j0far05ockv" path="res://assets/shelfs inside.png" id="1_pjff3"]
+[ext_resource type="Texture2D" uid="uid://dp4aebacsvbvy" path="res://assets/fridge item.png" id="3_xdues"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_mel2l"]
+font_size = 45
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mel2l"]
+atlas = ExtResource("1_pjff3")
+region = Rect2(39.94883, 0, 40.05117, 40.092434)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1mnp"]
+atlas = ExtResource("3_xdues")
+region = Rect2(0, 0, 44.77581, 46.43939)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3cfvr"]
+atlas = ExtResource("3_xdues")
+region = Rect2(40.876526, 0, 39.123474, 38.7734)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lxoxb"]
+atlas = ExtResource("3_xdues")
+region = Rect2(0, 48.23674, 41.22702, 31.76326)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_udj8g"]
+atlas = ExtResource("3_xdues")
+region = Rect2(44.38147, 41.22686, 31.193954, 38.77314)
+
+[node name="FreezerShopUI" type="CanvasLayer" unique_id=1339832004]
+script = ExtResource("1_ddung")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=630207197]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.34509805)
+
+[node name="Label" type="Label" parent="." unique_id=715175404]
+offset_left = 436.0
+offset_top = 35.0
+offset_right = 671.0
+offset_bottom = 98.0
+text = "ESC To Exit"
+label_settings = SubResource("LabelSettings_mel2l")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1814779633]
+offset_left = 335.0
+offset_top = 125.0
+offset_right = 809.0
+offset_bottom = 599.0
+texture = SubResource("AtlasTexture_mel2l")
+
+[node name="MilkButton" type="TextureButton" parent="TextureRect" unique_id=1626140765]
+layout_mode = 0
+offset_left = 8.000004
+offset_top = -37.000004
+offset_right = 52.000004
+offset_bottom = 8.999996
+scale = Vector2(5, 5)
+texture_normal = SubResource("AtlasTexture_f1mnp")
+
+[node name="IcePopButton" type="TextureButton" parent="TextureRect" unique_id=1409674403]
+layout_mode = 0
+offset_left = 285.0
+offset_top = 29.000004
+offset_right = 325.0
+offset_bottom = 69.0
+scale = Vector2(4, 4)
+texture_normal = SubResource("AtlasTexture_3cfvr")
+
+[node name="EggsButton" type="TextureButton" parent="TextureRect" unique_id=226509777]
+layout_mode = 0
+offset_left = 23.000004
+offset_top = 253.0
+offset_right = 64.0
+offset_bottom = 293.0
+scale = Vector2(5, 5)
+texture_normal = SubResource("AtlasTexture_lxoxb")
+
+[node name="SMBottleButton" type="TextureButton" parent="TextureRect" unique_id=1323707968]
+layout_mode = 0
+offset_left = 289.0
+offset_top = 243.0
+offset_right = 329.0
+offset_bottom = 283.0
+scale = Vector2(4, 4)
+texture_normal = SubResource("AtlasTexture_udj8g")
+
+[node name="StatusLabel" type="Label" parent="TextureRect" unique_id=1191498661]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
