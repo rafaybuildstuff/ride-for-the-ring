@@ -6,9 +6,14 @@
 [ext_resource type="Texture2D" uid="uid://eybwcm757sw" path="res://assets/New Piskel.png" id="4_hvfyq"]
 [ext_resource type="Texture2D" uid="uid://cqfxtfau34yk3" path="res://assets/lalo.png" id="5_fmft6"]
 [ext_resource type="Texture2D" uid="uid://cfqwyhdrnoabj" path="res://assets/flower.png" id="6_i32bf"]
+[ext_resource type="Script" uid="uid://be4i0tja3u8js" path="res://scene/teleport.gd" id="7_i32bf"]
+[ext_resource type="Script" uid="uid://mblek1polwu4" path="res://scene/door_1.gd" id="8_lyn6w"]
+[ext_resource type="Script" uid="uid://qplbpcu64j3i" path="res://scene/door_2.gd" id="9_85abu"]
+[ext_resource type="Script" uid="uid://e823n4khd4h5" path="res://scene/door_3.gd" id="10_x4p04"]
+[ext_resource type="Script" uid="uid://ddmcr7dhrr8ss" path="res://scene/door_4.gd" id="11_rw880"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mel2l"]
-size = Vector2(120, 556)
+size = Vector2(124, 556)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3cfvr"]
 size = Vector2(80, 173)
@@ -62,6 +67,21 @@ tile_size = Vector2i(40, 40)
 sources/0 = SubResource("TileSetAtlasSource_lyn6w")
 sources/1 = SubResource("TileSetAtlasSource_85abu")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_udj8g"]
+size = Vector2(113, 89)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ijeb4"]
+size = Vector2(59, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w2f55"]
+size = Vector2(59, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lyn6w"]
+size = Vector2(60, 37.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_85abu"]
+size = Vector2(57.5, 35.5)
+
 [node name="city scene" type="Node2D" unique_id=1336093224]
 
 [node name="player" parent="." unique_id=960513225 instance=ExtResource("1_3adip")]
@@ -93,7 +113,7 @@ shape = SubResource("RectangleShape2D_mel2l")
 [node name="boundary2" type="StaticBody2D" parent="static bodys" unique_id=500895081]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="static bodys/boundary2" unique_id=1646756640]
-position = Vector2(224, 200)
+position = Vector2(222, 200)
 shape = SubResource("RectangleShape2D_mel2l")
 
 [node name="store limits" type="StaticBody2D" parent="static bodys" unique_id=1917215326]
@@ -221,3 +241,89 @@ position = Vector2(-137, -202)
 texture = ExtResource("6_i32bf")
 region_enabled = true
 region_rect = Rect2(0.2188797, 9.331736, 42.059357, 30.640505)
+
+[node name="teleport" type="Area2D" parent="." unique_id=1794389481]
+script = ExtResource("7_i32bf")
+target_scene = "uid://dwslg0xadui25"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="teleport" unique_id=575508770]
+position = Vector2(20.5, -188.5)
+shape = SubResource("RectangleShape2D_udj8g")
+
+[node name="Label" type="Label" parent="teleport" unique_id=337084282]
+offset_left = 34.0
+offset_top = -212.0
+offset_right = 74.0
+offset_bottom = -189.0
+
+[node name="orders" type="Node" parent="." unique_id=385320434]
+
+[node name="door 1" type="Area2D" parent="orders" unique_id=97942764]
+script = ExtResource("8_lyn6w")
+
+[node name="Sprite2D" type="Sprite2D" parent="orders/door 1" unique_id=1682923376]
+z_index = -1
+position = Vector2(-149.00002, 26.999994)
+rotation = -1.5707964
+scale = Vector2(1.7696584, 1.8023467)
+texture = ExtResource("2_hvfyq")
+region_enabled = true
+region_rect = Rect2(46.54118, 5.3461933, 27.809002, 37.075806)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="orders/door 1" unique_id=759416654]
+position = Vector2(-148.5, 27)
+shape = SubResource("RectangleShape2D_ijeb4")
+
+[node name="Label" type="Label" parent="orders/door 1" unique_id=242823268]
+offset_left = -169.0
+offset_top = -14.0
+offset_right = -129.0
+offset_bottom = 9.0
+
+[node name="door 2" type="Area2D" parent="orders" unique_id=1356917364]
+script = ExtResource("9_85abu")
+
+[node name="Sprite2D" type="Sprite2D" parent="orders/door 2" unique_id=285315529]
+z_index = -1
+position = Vector2(191.00002, 25.999998)
+rotation = 1.5707964
+scale = Vector2(1.8481954, 1.8481956)
+texture = ExtResource("2_hvfyq")
+region_enabled = true
+region_rect = Rect2(4.3592987, 44.01187, 35.56186, 38.38423)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="orders/door 2" unique_id=2017396739]
+position = Vector2(189.5, 22)
+shape = SubResource("RectangleShape2D_w2f55")
+
+[node name="door 3" type="Area2D" parent="orders" unique_id=1996956608]
+script = ExtResource("10_x4p04")
+
+[node name="Sprite2D" type="Sprite2D" parent="orders/door 3" unique_id=898426701]
+z_index = -1
+position = Vector2(-148.99998, 249)
+rotation = -1.5882496
+scale = Vector2(1.8973283, 1.8973283)
+texture = ExtResource("2_hvfyq")
+region_enabled = true
+region_rect = Rect2(0, 86.47638, 43.0988, 33.52362)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="orders/door 3" unique_id=1469204844]
+position = Vector2(-148, 252.25)
+shape = SubResource("RectangleShape2D_lyn6w")
+
+[node name="door 4" type="Area2D" parent="orders" unique_id=1605072573]
+script = ExtResource("11_rw880")
+
+[node name="Sprite2D" type="Sprite2D" parent="orders/door 4" unique_id=199371073]
+z_index = -1
+position = Vector2(186, 262)
+rotation = 1.5707964
+scale = Vector2(1.7955098, 1.7955099)
+texture = ExtResource("2_hvfyq")
+region_enabled = true
+region_rect = Rect2(45.397987, 45.785057, 34.602013, 40.3599)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="orders/door 4" unique_id=582379071]
+position = Vector2(189.25, 257.25)
+shape = SubResource("RectangleShape2D_85abu")

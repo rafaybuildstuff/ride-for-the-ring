@@ -14,6 +14,13 @@ var _items_by_id: Dictionary = {}
 var _buttons_by_id: Dictionary = {}
 var _flash_tweens: Dictionary = {}
 
+const DISPLAY_NAMES: Dictionary = {
+	"tomato": "Tomato",
+	"carrot": "Carrot",
+	"lettuce": "Cucumber",
+	"potato": "Potato",
+}
+
 func _ready() -> void:
 	_buttons_by_id = {
 		"tomato": veggie_1_btn,
@@ -89,19 +96,25 @@ func _flash_button(item_id: String) -> void:
 	tween.tween_property(btn, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.05)
 
 func _buy(item_id: String) -> void:
-	_flash_button(item_id)
+	var item: Dictionary = _items_by_id.get(item_id, {"id": item_id, "name": DISPLAY_NAMES.get(item_id, item_id.capitalize()), "price": 5})
+	var price: int = int(item.get("price", 5))
+	var item_name: String = str(item.get("name", DISPLAY_NAMES.get(item_id, item_id.capitalize())))
 
-	if not _items_by_id.has(item_id):
-		return
-	var item: Dictionary = _items_by_id[item_id]
-	var price: int = item["price"]
-
-	if _current_buyer and "money" in _current_buyer:
-		if _current_buyer.money < price:
+	var rs := get_node_or_null("/root/RunState")
+	if rs != null and rs.has_method("buy_item"):
+		if not rs.buy_item(item_name, price, 1):
 			return
-		_current_buyer.money -= price
+		if _current_buyer and "money" in _current_buyer:
+			_current_buyer.money = rs.money
+		if _current_buyer and "has_grocery" in _current_buyer:
+			_current_buyer.has_grocery = true
+	else:
+		if _current_buyer and "money" in _current_buyer:
+			if _current_buyer.money < price:
+				return
+			_current_buyer.money -= price
+		if _current_buyer and "has_grocery" in _current_buyer:
+			_current_buyer.has_grocery = true
 
-	if _current_buyer and "has_grocery" in _current_buyer:
-		_current_buyer.has_grocery = true
-
+	_flash_button(item_id)
 	item_purchased.emit(item)

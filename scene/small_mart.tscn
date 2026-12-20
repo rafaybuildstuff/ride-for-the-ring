@@ -18,6 +18,8 @@
 [ext_resource type="Script" uid="uid://dccp5ro8xehat" path="res://scene/snacks_rack.gd" id="14_g1443"]
 [ext_resource type="Texture2D" uid="uid://dcw3anb7s7dwk" path="res://assets/fruits.png" id="16_dtokb"]
 [ext_resource type="Script" uid="uid://dve57ubcyy7bf" path="res://scene/last_shelf.gd" id="17_pph5r"]
+[ext_resource type="Texture2D" uid="uid://eybwcm757sw" path="res://assets/New Piskel.png" id="19_gnoid"]
+[ext_resource type="Script" uid="uid://cxkwdxxr6wcvw" path="res://scene/teleport_back.gd" id="20_7sqia"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hq8ic"]
 texture = ExtResource("2_jt48d")
@@ -99,10 +101,13 @@ size = Vector2(84, 85)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_axsw2"]
 size = Vector2(84, 79)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_doea6"]
+size = Vector2(25.856297, 24.893852)
+
 [node name="small mart" type="Node2D" unique_id=981279923]
 
 [node name="player" parent="." unique_id=960513225 instance=ExtResource("1_hq8ic")]
-position = Vector2(3, -41)
+position = Vector2(-218, -49)
 
 [node name="Camera2D" type="Camera2D" parent="player" unique_id=732956182]
 zoom = Vector2(2, 2)
@@ -236,6 +241,15 @@ scale = Vector2(2.1944444, 2.0757575)
 texture = ExtResource("8_5ws4m")
 region_enabled = true
 region_rect = Rect2(43.074463, 0, 36.925537, 33.442715)
+
+[node name="NewPiskel" type="Sprite2D" parent="extras" unique_id=936900787]
+z_index = -1
+position = Vector2(-272.04926, -49.000008)
+rotation = -1.553343
+scale = Vector2(2.6685176, 2.6685176)
+texture = ExtResource("19_gnoid")
+region_enabled = true
+region_rect = Rect2(22.17775, 27.109753, 25.828926, 25.250286)
 
 [node name="vegiiissss" type="Node" parent="." unique_id=61494898]
 
@@ -755,3 +769,22 @@ shape = SubResource("RectangleShape2D_axsw2")
 offset_top = -239.0
 offset_right = 40.0
 offset_bottom = -216.0
+
+[node name="teleport back" type="Area2D" parent="." unique_id=400393302]
+position = Vector2(-272.04926, -49.000008)
+rotation = -1.553343
+scale = Vector2(2.6685176, 2.6685176)
+script = ExtResource("20_7sqia")
+prompt_font_size = 9
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="teleport back" unique_id=886692608]
+position = Vector2(0.0303936, 0.16496277)
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_doea6")
+
+[node name="Label" type="Label" parent="teleport back" unique_id=227116180]
+offset_left = 4.004108
+offset_top = -6.797777
+offset_right = 26.926208
+offset_bottom = 15.202223
+theme_override_font_sizes/font_size = 14

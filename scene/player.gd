@@ -22,6 +22,28 @@ func _ready() -> void:
 	_act_up = _resolve_action("up")
 	_act_down = _resolve_action("down")
 
+	var run_state := get_node_or_null("/root/RunState")
+	if run_state != null:
+		if "has_grocery" in run_state:
+			has_grocery = run_state.has_grocery
+		if "saved_anim" in run_state and run_state.saved_anim != "":
+			var anim_name: String = run_state.saved_anim
+			if anim_name.ends_with(" right"):
+				last_direction = "right"
+			elif anim_name.ends_with(" left"):
+				last_direction = "left"
+			elif anim_name.ends_with(" up"):
+				last_direction = "up"
+			elif anim_name.ends_with(" down"):
+				last_direction = "down"
+
+			if animated_sprite != null and animated_sprite.sprite_frames != null:
+				var frames := animated_sprite.sprite_frames
+				if frames.has_animation(anim_name):
+					animated_sprite.play(anim_name)
+					if "saved_frame" in run_state:
+						animated_sprite.frame = run_state.saved_frame
+
 func _resolve_action(base_name: String) -> String:
 	if InputMap.has_action(base_name):
 		return base_name

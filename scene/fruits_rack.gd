@@ -85,8 +85,18 @@ func _on_item_gui_input(event: InputEvent, item_id: String) -> void:
 func _buy_item(item_id: String) -> void:
 	var item_data: Dictionary = _find_item(item_id)
 	var price: int = int(item_data.get("price", default_price))
+	var item_name: String = str(item_data.get("name", item_id.capitalize()))
 
-	if _player != null:
+	var rs := get_node_or_null("/root/RunState")
+	if rs != null and rs.has_method("buy_item"):
+		if not rs.buy_item(item_name, price, 1):
+			return
+		if _player != null:
+			if "money" in _player:
+				_player.money = rs.money
+			if "has_grocery" in _player:
+				_player.has_grocery = true
+	elif _player != null:
 		if _player.has_method("spend_money"):
 			if not _player.spend_money(price):
 				return
