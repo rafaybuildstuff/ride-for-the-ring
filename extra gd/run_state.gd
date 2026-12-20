@@ -7,7 +7,7 @@ var saved_frame: int = 0
 var money: int = 0
 var active_door_name: String = ""
 var order_taken: bool = false
-var order_list: Array[Dictionary] = [] # [{"name": "Watermelon", "price": 10, "qty": 2, "bought": 0}]
+var order_list: Array[Dictionary] = []
 
 var current_door_index: int = 1
 var max_doors: int = 4
@@ -33,16 +33,6 @@ const PRODUCTS: Array[Dictionary] = [
 	{"name": "SM Bottle", "price": 5},
 ]
 
-const DELIVERY_ANIM_CANDIDATES: PackedStringArray = [
-	"deliver",
-	"delivery",
-	"celebrate",
-	"happy",
-	"idle",
-	"down_idle",
-	"idle_down",
-]
-
 var _hud_layer: CanvasLayer
 var _money_label: Label
 var _status_label: Label
@@ -56,11 +46,8 @@ func _ready() -> void:
 	_build_persistent_hud()
 	_refresh_hud()
 
-func get_current_door_label() -> String:
-	return "Door %d" % current_door_index
-
 func is_door_unlocked(door_index: int) -> bool:
-	return door_index == current_door_index
+	return current_door_index > 0 and door_index == current_door_index
 
 func generate_order_for_door(door_name: String, door_index: int = -1) -> Array[Dictionary]:
 	if door_index > 0:
@@ -119,7 +106,7 @@ func is_order_complete() -> bool:
 			return false
 	return true
 
-func deliver_order(preferred_anim: String = "") -> bool:
+func deliver_order() -> bool:
 	if not is_order_complete():
 		return false
 
@@ -132,9 +119,9 @@ func deliver_order(preferred_anim: String = "") -> bool:
 	if current_door_index < max_doors:
 		current_door_index += 1
 	else:
-		current_door_index = 0 # All 4 doors completed
+		current_door_index = 0
 
-	_play_player_delivery_anim(preferred_anim)
+	_apply_player_delivery_state()
 	_refresh_hud()
 
 	if current_door_index > 0:
@@ -143,53 +130,46 @@ func deliver_order(preferred_anim: String = "") -> bool:
 		show_toast("All doors complete! +$%d" % DELIVERY_REWARD, Color(0.25, 1.0, 0.35))
 	return true
 
-func _play_player_delivery_anim(preferred_anim: String = "") -> void:
+func _apply_player_delivery_state() -> void:
 	var scene := get_tree().current_scene
 	if scene == null:
 		return
-	var player := _find_player_node(scene)
+	var player := _find_player(scene)
 	if player == null:
 		return
-	var sprite := _find_animated_sprite(player)
+
+	if "has_grocery" in player:
+		player.has_grocery = false
+
+	var sprite := player.get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
 	if sprite == null or sprite.sprite_frames == null:
 		return
 
-	var frames := sprite.sprite_frames
-	var chosen := ""
+	var dir := "down"
+	if "last_direction" in player and String(player.last_direction) != "":
+		dir = String(player.last_direction)
 
-	if not preferred_anim.is_empty() and frames.has_animation(preferred_anim):
-		chosen = preferred_anim
-	else:
-		for candidate in DELIVERY_ANIM_CANDIDATES:
-			if frames.has_animation(candidate):
-				chosen = candidate
-				break
-		if chosen.is_empty():
-			for anim_name in frames.get_animation_names():
-				var lower := String(anim_name).to_lower()
-				if lower.contains("deliver") or lower.contains("celebrat") or lower.contains("happy"):
-					chosen = String(anim_name)
-					break
+	var anim := "down idle"
+	match dir:
+		"right":
+			anim = "right idle"
+		"left":
+			anim = "left idle"
+		"up":
+			anim = "up idle"
+		_:
+			anim = "down idle"
 
-	if not chosen.is_empty():
-		sprite.play(chosen)
-		saved_anim = chosen
+	if sprite.sprite_frames.has_animation(anim):
+		sprite.play(anim)
+		saved_anim = anim
 		saved_frame = 0
 
-func _find_player_node(root: Node) -> Node:
+func _find_player(root: Node) -> Node:
 	if root.is_in_group("player") or root.name.to_lower().contains("player"):
 		return root
 	for child in root.get_children():
-		var found := _find_player_node(child)
-		if found != null:
-			return found
-	return null
-
-func _find_animated_sprite(node: Node) -> AnimatedSprite2D:
-	if node is AnimatedSprite2D:
-		return node as AnimatedSprite2D
-	for child in node.get_children():
-		var found := _find_animated_sprite(child)
+		var found := _find_player(child)
 		if found != null:
 			return found
 	return null
