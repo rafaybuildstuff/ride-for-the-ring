@@ -15,12 +15,6 @@ var max_doors: int = 4
 const ORDER_BUDGET: int = 50
 const DELIVERY_REWARD: int = 50
 const ENDING_GOAL: int = 200
-const MAIN_SCENE_CANDIDATES: PackedStringArray = [
-	"res://main_scene.tscn",
-	"res://MainScene.tscn",
-	"res://scenes/main_scene.tscn",
-	"res://scenes/MainScene.tscn",
-]
 const PRODUCTS: Array[Dictionary] = [
 	{"name": "Watermelon", "price": 10},
 	{"name": "Banana", "price": 5},
@@ -178,42 +172,6 @@ func _start_wedding_fade_and_end_screen() -> void:
 		panel_tween.tween_property(_end_panel, "modulate:a", 1.0, 0.35)
 	)
 
-func _resolve_main_scene_path() -> String:
-	for path in MAIN_SCENE_CANDIDATES:
-		if ResourceLoader.exists(path):
-			return path
-	return ""
-
-func reset_run() -> void:
-	get_tree().paused = false
-	has_grocery = false
-	saved_anim = ""
-	saved_frame = 0
-	money = 0
-	active_door_name = ""
-	order_taken = false
-	order_list.clear()
-	current_door_index = 1
-	_ending_shown = false
-	_ending_playing = false
-
-	if _end_panel != null:
-		_end_panel.visible = false
-		_end_panel.modulate.a = 0.0
-	if _fade_rect != null:
-		_fade_rect.color = Color(0.0, 0.0, 0.0, 0.0)
-		_fade_rect.visible = false
-	if _end_layer != null:
-		_end_layer.visible = false
-
-	_refresh_hud()
-	var main_path := _resolve_main_scene_path()
-	if main_path != "":
-		get_tree().change_scene_to_file(main_path)
-	else:
-		push_warning("RunState: Could not find main scene in MAIN_SCENE_CANDIDATES; reloading current scene.")
-		get_tree().reload_current_scene()
-
 func _build_end_overlay() -> void:
 	if _end_layer != null:
 		return
@@ -237,7 +195,7 @@ func _build_end_overlay() -> void:
 
 	_end_panel = PanelContainer.new()
 	_end_panel.visible = false
-	_end_panel.custom_minimum_size = Vector2(460, 200)
+	_end_panel.custom_minimum_size = Vector2(460, 160)
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.11, 0.09, 0.14, 0.98)
 	style.border_color = Color(0.95, 0.78, 0.35, 1.0)
@@ -251,7 +209,6 @@ func _build_end_overlay() -> void:
 	center.add_child(_end_panel)
 
 	var vbox := VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 18)
 	vbox.alignment = BoxContainer.ALIGNMENT_CENTER
 	_end_panel.add_child(vbox)
 
@@ -261,13 +218,6 @@ func _build_end_overlay() -> void:
 	_end_story_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_end_story_label.add_theme_font_size_override("font_size", 19)
 	vbox.add_child(_end_story_label)
-
-	var play_again_btn := Button.new()
-	play_again_btn.text = "Play Again"
-	play_again_btn.custom_minimum_size = Vector2(180, 46)
-	play_again_btn.add_theme_font_size_override("font_size", 18)
-	play_again_btn.pressed.connect(reset_run)
-	vbox.add_child(play_again_btn)
 
 func _apply_player_delivery_state() -> void:
 	var scene := get_tree().current_scene

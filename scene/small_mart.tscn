@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://dve57ubcyy7bf" path="res://scene/last_shelf.gd" id="17_pph5r"]
 [ext_resource type="Texture2D" uid="uid://eybwcm757sw" path="res://assets/New Piskel.png" id="19_gnoid"]
 [ext_resource type="Script" uid="uid://cxkwdxxr6wcvw" path="res://scene/teleport_back.gd" id="20_7sqia"]
+[ext_resource type="AudioStream" uid="uid://tud1ysxc2pfq" path="res://music/store bg.mp3" id="21_hp1mf"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hq8ic"]
 texture = ExtResource("2_jt48d")
@@ -788,3 +789,8 @@ offset_top = -6.797777
 offset_right = 26.926208
 offset_bottom = 15.202223
 theme_override_font_sizes/font_size = 14
+
+[node name="BGMusic" type="AudioStreamPlayer" parent="." unique_id=1679690854]
+stream = ExtResource("21_hp1mf")
+volume_db = -8.0
+autoplay = true
