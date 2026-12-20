@@ -18,7 +18,7 @@ const DISPLAY_NAMES: Dictionary = {
 	"milk": "Milk",
 	"ice_pop": "Popsicle",
 	"eggs": "Eggs",
-	"sm_bottle": "SM Bottle",
+	"sm_bottle": "SM Drink",
 }
 
 func _ready() -> void:

@@ -137,11 +137,11 @@ color = Color(0.1584723, 0.15847233, 0.1584723, 1)
 
 [node name="Label" type="Label" parent="names/ColorRect4" unique_id=517610131]
 layout_mode = 0
-offset_left = 12.0
-offset_right = 112.0
+offset_left = 9.0
+offset_right = 118.0
 offset_bottom = 23.0
 scale = Vector2(1.000005, 1)
-text = "SM DRINK : $"
+text = "SM DRINK : $5"
 
 [node name="ColorRect5" type="ColorRect" parent="names" unique_id=486194783]
 visible = false

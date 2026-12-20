@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cefkfjlrsa7o6" path="res://assets/clouds.png" id="4_qvu5t"]
 [ext_resource type="Texture2D" uid="uid://b0se5jj0iaqek" path="res://assets/first scene.png" id="6_pi0uh"]
 [ext_resource type="Texture2D" uid="uid://yvo1dd7krx1e" path="res://assets/download.png" id="7_hrphr"]
+[ext_resource type="AudioStream" uid="uid://c64rvid56e1ck" path="res://music/dialogue.mp3" id="9_hrphr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pi0uh"]
 texture = ExtResource("1_4wnd8")
@@ -118,3 +119,7 @@ limit_bottom = 132
 
 [node name="WeddingMarker" type="Marker2D" parent="." unique_id=1674738635]
 position = Vector2(2061, -136)
+
+[node name="DialogueAudio" type="AudioStreamPlayer" parent="." unique_id=1752335008]
+stream = ExtResource("9_hrphr")
+volume_db = 10.0

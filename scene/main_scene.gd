@@ -4,9 +4,12 @@ extends Node2D
 @export var text_speed: float = 0.03
 @export var fade_duration: float = 0.7
 @export_file("*.tscn") var city_scene_path: String = "res://scene/city_scene.tscn"
+@export var restart_dialogue_audio_per_line: bool = true
+@export var pitch_jitter: float = 0.0
 
 @onready var camera: Camera2D = $Camera2D
 @onready var wedding_marker: Marker2D = $WeddingMarker
+@onready var dialogue_audio: AudioStreamPlayer = get_node_or_null("DialogueAudio")
 
 var lines: Array[Dictionary] = [
 	{"speaker": "Girlfriend", "text": "Babe... they really laid you off right before our wedding?"},
@@ -111,6 +114,17 @@ func _advance() -> void:
 	else:
 		_fade_to_city()
 
+func _play_line_sfx() -> void:
+	if dialogue_audio == null or dialogue_audio.stream == null:
+		return
+	if pitch_jitter > 0.0:
+		dialogue_audio.pitch_scale = randf_range(1.0 - pitch_jitter, 1.0 + pitch_jitter)
+	else:
+		dialogue_audio.pitch_scale = 1.0
+
+	if restart_dialogue_audio_per_line or not dialogue_audio.playing:
+		dialogue_audio.play()
+
 func _show_line(idx: int) -> void:
 	var entry: Dictionary = lines[idx]
 
@@ -127,6 +141,7 @@ func _show_line(idx: int) -> void:
 	dialogue_text.text = entry["text"]
 	dialogue_text.visible_ratio = 0.0
 	is_typing = true
+	_play_line_sfx()
 
 	var duration: float = max(0.2, entry["text"].length() * text_speed)
 	text_tween = create_tween()
@@ -141,6 +156,8 @@ func _fade_to_city() -> void:
 		cam_tween.kill()
 	if text_tween:
 		text_tween.kill()
+	if dialogue_audio and dialogue_audio.playing:
+		dialogue_audio.stop()
 
 	var fade_tween := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	fade_tween.tween_property(fade_rect, "color:a", 1.0, fade_duration)
